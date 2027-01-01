@@ -83,7 +83,7 @@ jobs:
         with:
           packages: platform-tools
 
-      -       - name: SDK components
+      -             - name: SDK components
         run: |
           sdkmanager --install \
             "platforms;android-37" \
