@@ -83,7 +83,13 @@ jobs:
         with:
           packages: platform-tools
 
-      -             - name: SDK components
+      -             -       - name: SDK components
+        run: |
+          sdkmanager --install \
+            "platforms;android-37" \
+            "build-tools;36.0.0" \
+            "ndk;29.0.14206865" \
+            "cmake;3.30.3"
         run: |
           sdkmanager --install \
             "platforms;android-37" \
