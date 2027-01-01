@@ -21,14 +21,14 @@ val fdroidBuild = (project.findProperty("tessellaFdroid") as String?) == "true"
 
 android {
     namespace = "dev.tessella.runtime"
-    compileSdk = 37
+    compileSdk = 36
     buildToolsVersion = "36.0.0"
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
         applicationId = "dev.dfd.tessella"
         minSdk = 29
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1-beta"
         ndk {
