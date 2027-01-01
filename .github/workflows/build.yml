@@ -77,7 +77,7 @@ jobs:
         # addressed pieces (dependencies, wrapper distribution, build cache),
         # writes only from the default branch, and evicts stale entries itself.
         uses: gradle/actions/setup-gradle@v4
-              - name: Android cmdline tools
+      - name: Android cmdline tools
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
