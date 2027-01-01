@@ -1,3 +1,4 @@
+
 name: Android APK
 
 on:
@@ -28,8 +29,11 @@ jobs:
 
       - name: Install Android packages
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager --install \
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" --install \
             "platforms;android-37" \
             "build-tools;36.0.0" \
             "ndk;29.0.14206865" \
