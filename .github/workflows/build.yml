@@ -83,15 +83,13 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: SDK components
-        # Versions are pinned to app/build.gradle.kts; installing them explicitly
-        # keeps CI independent of whatever the runner image ships.
+      -       - name: SDK components
         run: |
           sdkmanager --install \
-            "platforms;android-36" \
+            "platforms;android-37" \
             "build-tools;36.0.0" \
-            "ndk;29.0.13113456" \
-            "cmake;3.31.6"
+            "ndk;29.0.14206865" \
+            "cmake;3.30.3"
 
       - name: Guest bionic sysroot
         # The sysroot is not checked in: it is extracted from the pinned
